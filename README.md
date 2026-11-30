@@ -65,6 +65,7 @@ O painel permite:
 - Cadastrar e ativar atores
 - Alterar preços e publicar/ocultar experiências
 - Agendar ligações e registrar execução
+- Alterar a senha administrativa pelo próprio painel
 
 O agendamento exige pagamento marcado como recebido e consentimento registrado.
 
