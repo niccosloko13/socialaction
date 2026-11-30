@@ -12,7 +12,8 @@ export default function OrderRequestForm({ experienceSlug, experienceTitle, pric
 
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(""); setLoading(true);
-    const form=new FormData(event.currentTarget);
+    const formElement=event.currentTarget;
+    const form=new FormData(formElement);
     const date=String(form.get("preferredDate")??"");
     const time=String(form.get("preferredTime")??"");
     const preferredAt=date&&time?new Date(date+"T"+time).toISOString():null;
@@ -25,7 +26,7 @@ export default function OrderRequestForm({ experienceSlug, experienceTitle, pric
       const data=await response.json();
       if(!response.ok) throw new Error(data.error||"Não foi possível enviar a solicitação.");
       setSuccess({reference:data.reference,message:data.message});
-      event.currentTarget.reset();
+      formElement.reset();
     } catch(err) { setError(err instanceof Error?err.message:"Erro inesperado"); }
     finally { setLoading(false); }
   }
