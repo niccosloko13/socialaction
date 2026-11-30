@@ -1,14 +1,17 @@
 import Link from "next/link";
-import { experiences } from "@/lib/experiences";
+import { getExperiences } from "@/lib/experiences";
 
-export default function ExperiencesPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ExperiencesPage() {
+  const experiences = await getExperiences();
   return (
     <div className="page-shell">
       <section className="page-hero catalog-hero">
-        <div className="eyebrow">CATÁLOGO SOCIAL ACTING · PRÉ-LANÇAMENTO</div>
+        <div className="eyebrow">CATÁLOGO SOCIAL ACTING · PREÇOS A PARTIR DE R$ 19,90</div>
         <h1>Escolha o que<br /><em>vai acontecer.</em></h1>
         <p>Experiências prontas para você participar, presentear ou transformar em conteúdo. Todas interpretadas por pessoas reais do nosso elenco.</p>
-        <div className="catalog-meta"><span>04 EXPERIÊNCIAS DEMONSTRATIVAS</span><span>✳</span><span>PREÇOS DE REFERÊNCIA · SEM CHECKOUT ATIVO</span></div>
+        <div className="catalog-meta"><span>EXPERIÊNCIAS COM PREÇO NO BANCO DE DADOS</span><span>✳</span><span>SOLICITAÇÕES ABERTAS · PAGAMENTO CONFIRMADO PELA EQUIPE</span></div>
       </section>
       <section className="section catalog-list">
         {experiences.map((experience) => (
@@ -20,7 +23,7 @@ export default function ExperiencesPage() {
           </Link>
         ))}
       </section>
-      <section className="catalog-footnote"><span>✳</span><p>Este catálogo é demonstrativo. Os valores são referências de planejamento; pedidos, pagamentos e agendamentos ainda não estão disponíveis. Queremos validar as histórias e o formato antes de abrir as vendas.</p></section>
+      <section className="catalog-footnote"><span>✳</span><p>Os pedidos são registrados no sistema e aparecem no painel administrativo. O pagamento e o horário são confirmados pela equipe antes de qualquer ligação.</p></section>
     </div>
   );
 }
