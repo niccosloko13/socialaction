@@ -11,7 +11,8 @@
   "dependencies": {
     "next": "14.2.30",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "pg": "^8.16.3"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -19,6 +20,7 @@
     "@types/react-dom": "^18.3.1",
     "typescript": "^5.7.2",
     "eslint": "^8.57.1",
-    "eslint-config-next": "14.2.30"
+    "eslint-config-next": "14.2.30",
+    "@types/pg": "^8.15.5"
   }
 }
