@@ -15,8 +15,7 @@ export function hashClientIp(ip: string) {
   return createHmac("sha256", secret).update(ip).digest("hex");
 }
 
-export function verifyAdminPassword(password: string) {
-  const encoded = process.env.ADMIN_PASSWORD_HASH;
+export function verifyAdminPassword(password: string, encoded = process.env.ADMIN_PASSWORD_HASH) {
   if (!encoded) return false;
   const [scheme, saltText, hashText] = encoded.split("$");
   if (scheme !== "scrypt" || !saltText || !hashText) return false;
@@ -28,6 +27,12 @@ export function verifyAdminPassword(password: string) {
   } catch {
     return false;
   }
+}
+
+export function hashAdminPassword(password: string) {
+  const salt = randomBytes(16);
+  const digest = scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1 });
+  return "scrypt$" + salt.toString("base64url") + "$" + digest.toString("base64url");
 }
 
 export async function createAdminSession() {
