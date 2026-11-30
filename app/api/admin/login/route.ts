@@ -24,12 +24,17 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Muitas tentativas. Aguarde 15 minutos." }, { status: 429 });
     }
 
-    const valid = username === expectedUsername && verifyAdminPassword(password);
+    const stored = await db.query("SELECT password_hash FROM admin_credentials WHERE username=$1 LIMIT 1", [expectedUsername]);
+    const passwordHash = stored.rows[0]?.password_hash ?? process.env.ADMIN_PASSWORD_HASH;
+    const valid = username === expectedUsername && verifyAdminPassword(password, passwordHash);
     await db.query("INSERT INTO admin_login_attempts (ip_hash, success) VALUES ($1, $2)", [ipHash, valid]);
     if (!valid) {
       return NextResponse.json({ error: "Usuário ou senha incorretos" }, { status: 401 });
     }
 
+    if (!stored.rowCount && passwordHash) {
+      await db.query("INSERT INTO admin_credentials (username,password_hash) VALUES ($1,$2) ON CONFLICT (username) DO NOTHING", [expectedUsername,passwordHash]);
+    }
     const token = await createAdminSession();
     const response = NextResponse.json({ ok: true });
     response.cookies.set(ADMIN_COOKIE, token, {
