@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent,useCallback,useEffect,useState } from "react";
+import PasswordManager from "@/components/admin/PasswordManager";
 
 type Payload={stats:any;recent:any[];upcoming:any[]};
 const money=(cents:number)=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format((Number(cents)||0)/100);
@@ -94,19 +95,20 @@ export default function AdminConsole(){
     finally{setLoading(false);}
   },[]);
 
-  useEffect(()=>{refresh();const sync=()=>{const key=window.location.hash.replace("#","");if(["pedidos","agenda","elenco","experiencias"].includes(key))setTab(key);};sync();window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync);},[refresh]);
+  useEffect(()=>{refresh();const sync=()=>{const key=window.location.hash.replace("#","");if(["pedidos","agenda","elenco","experiencias","seguranca"].includes(key))setTab(key);};sync();window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync);},[refresh]);
   function changeTab(next:string){setTab(next);if(typeof window!=="undefined")window.history.replaceState(null,"",next==="overview"?"/admin":"/admin#"+next);}
 
   if(loading)return <div className="admin-content"><p className="admin-muted">Carregando central de operação...</p></div>;
   return <div className="admin-content">
     <div className="admin-welcome"><div><div className="eyebrow">SEGUNDA-FEIRA · OPERAÇÃO SOCIAL ACTING</div><h1>O palco é seu<span>✳</span></h1><p>Pedidos, elenco e ligações em um só lugar.</p></div><button className="admin-refresh" onClick={refresh}>↻ Atualizar dados</button></div>
-    <div className="admin-tabs">{[["overview","Visão geral"],["pedidos","Pedidos"],["agenda","Ligações"],["elenco","Elenco"],["experiencias","Experiências"]].map(([key,label])=><button key={key} className={tab===key?"active":""} onClick={()=>changeTab(key)}>{label}</button>)}</div>
+    <div className="admin-tabs">{[["overview","Visão geral"],["pedidos","Pedidos"],["agenda","Ligações"],["elenco","Elenco"],["experiencias","Experiências"],["seguranca","Segurança"]].map(([key,label])=><button key={key} className={tab===key?"active":""} onClick={()=>changeTab(key)}>{label}</button>)}</div>
     {error&&<div className="admin-error">{error}</div>}
     {tab==="overview"&&<><div className="admin-stat-grid"><div><span>PEDIDOS RECEBIDOS</span><strong>{overview?.stats?.total_orders??0}</strong><small>Total histórico</small></div><div><span>EM ABERTO</span><strong>{overview?.stats?.open_orders??0}</strong><small>Precisam de atenção</small></div><div><span>LIGAÇÕES AGENDADAS</span><strong>{overview?.stats?.scheduled_orders??0}</strong><small>Pedidos com horário</small></div><div><span>RECEITA CONFIRMADA</span><strong>{money(overview?.stats?.revenue_cents??0)}</strong><small>Somente pagamentos marcados</small></div></div><div className="admin-two-col"><div className="admin-list-card"><div className="eyebrow">MOVIMENTAÇÃO RECENTE</div><h3>Últimos pedidos</h3>{(overview?.recent??[]).length===0?<p className="admin-empty">Ainda não há pedidos. As solicitações do site aparecerão aqui.</p>:(overview?.recent??[]).map(o=><div className="admin-activity-row" key={o.id}><div><strong>SA-{String(o.order_number).padStart(6,"0")} · {o.experience_title}</strong><small>{o.purchaser_name} · {dateTime(o.created_at)}</small></div><span>{statusLabel(o.status)}</span></div>)}</div><div className="admin-list-card"><div className="eyebrow">PRÓXIMAS CENAS</div><h3>Agenda de ligações</h3>{(overview?.upcoming??[]).length===0?<p className="admin-empty">Nenhuma ligação programada. Pedidos pagos e consentidos podem ser agendados na aba Ligações.</p>:(overview?.upcoming??[]).map(c=><div className="admin-activity-row" key={c.id}><div><strong>{c.experience_title} · {c.stage_name||"Sem ator"}</strong><small>{c.recipient_name||c.purchaser_name} · {dateTime(c.scheduled_at)}</small></div><span>{statusLabel(c.status)}</span></div>)}</div></div></>}
     {tab==="pedidos"&&<div className="admin-list-card"><div className="eyebrow">CRM / SOLICITAÇÕES DO SITE</div><h3>{orders.length} pedidos</h3><p className="admin-muted">Marque o pagamento como recebido e registre o aceite do participante antes de agendar uma ligação.</p>{orders.length===0?<p className="admin-empty">Nenhum pedido recebido até agora.</p>:orders.map(order=><OrderEditor key={order.id} order={order} onSaved={refresh}/>)}</div>}
     {tab==="agenda"&&<CallManager calls={calls} actors={actors.filter(a=>a.status==="active")} orders={eligibleOrders} onSaved={refresh}/>}
     {tab==="elenco"&&<ActorManager actors={actors} onSaved={refresh}/>}
     {tab==="experiencias"&&<ExperienceManager experiences={experiences} onSaved={refresh}/>}
+    {tab==="seguranca"&&<PasswordManager/>}
     <div className="admin-footnote"><span>✳</span> As ligações são executadas manualmente pelo elenco nesta primeira versão. O painel organiza os pedidos e os horários, mas ainda não disca automaticamente.</div>
   </div>;
 }
