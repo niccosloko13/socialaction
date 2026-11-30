@@ -39,8 +39,9 @@ function ActorManager({actors,onSaved}:{actors:any[];onSaved:()=>void}){
   const [busy,setBusy]=useState(false);const [error,setError]=useState("");
   async function create(event:FormEvent<HTMLFormElement>){
     event.preventDefault();setBusy(true);setError("");
-    const form=new FormData(event.currentTarget);
-    try{await request("/api/admin/actors","POST",{stage_name:form.get("stage_name"),full_name:form.get("full_name"),email:form.get("email"),phone:form.get("phone"),voice_profile:form.get("voice_profile"),styles:String(form.get("styles")??"").split(",").map(x=>x.trim()).filter(Boolean),base_fee_cents:Math.round(Number(form.get("fee")||0)*100),availability_notes:form.get("availability_notes")});event.currentTarget.reset();onSaved();}
+    const formElement=event.currentTarget;
+    const form=new FormData(formElement);
+    try{await request("/api/admin/actors","POST",{stage_name:form.get("stage_name"),full_name:form.get("full_name"),email:form.get("email"),phone:form.get("phone"),voice_profile:form.get("voice_profile"),styles:String(form.get("styles")??"").split(",").map(x=>x.trim()).filter(Boolean),base_fee_cents:Math.round(Number(form.get("fee")||0)*100),availability_notes:form.get("availability_notes")});formElement.reset();onSaved();}
     catch(err){setError(err instanceof Error?err.message:"Erro");}
     finally{setBusy(false);}
   }
