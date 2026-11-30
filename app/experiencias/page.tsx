@@ -5,10 +5,10 @@ export default function ExperiencesPage() {
   return (
     <div className="page-shell">
       <section className="page-hero catalog-hero">
-        <div className="eyebrow">CATÁLOGO SOCIAL ACTING</div>
+        <div className="eyebrow">CATÁLOGO SOCIAL ACTING · PRÉ-LANÇAMENTO</div>
         <h1>Escolha o que<br /><em>vai acontecer.</em></h1>
         <p>Experiências prontas para você participar, presentear ou transformar em conteúdo. Todas interpretadas por pessoas reais do nosso elenco.</p>
-        <div className="catalog-meta"><span>04 EXPERIÊNCIAS DE ESTREIA</span><span>✳</span><span>LIGAÇÕES + MENSAGENS</span></div>
+        <div className="catalog-meta"><span>04 EXPERIÊNCIAS DEMONSTRATIVAS</span><span>✳</span><span>PREÇOS DE REFERÊNCIA · SEM CHECKOUT ATIVO</span></div>
       </section>
       <section className="section catalog-list">
         {experiences.map((experience) => (
@@ -20,7 +20,7 @@ export default function ExperiencesPage() {
           </Link>
         ))}
       </section>
-      <section className="catalog-footnote"><span>✳</span><p>Quer uma ideia que não está aqui? Em breve você poderá criar uma experiência do seu jeito. Por enquanto, fale com a equipe para consultar possibilidades.</p></section>
+      <section className="catalog-footnote"><span>✳</span><p>Este catálogo é demonstrativo. Os valores são referências de planejamento; pedidos, pagamentos e agendamentos ainda não estão disponíveis. Queremos validar as histórias e o formato antes de abrir as vendas.</p></section>
     </div>
   );
 }
