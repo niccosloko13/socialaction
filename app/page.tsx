@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { experiences } from "@/lib/experiences";
+import { getExperiences } from "@/lib/experiences";
 
 function Sparkle({ className = "" }: { className?: string }) {
   return <span className={"sparkle " + className} aria-hidden="true">✳</span>;
 }
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const experiences = await getExperiences();
   return (
     <>
       <section className="hero-section">
@@ -18,6 +21,7 @@ export default function HomePage() {
               <Link className="button button-dark" href="/experiencias">Encontrar minha experiência <span>↗</span></Link>
               <Link className="text-link" href="/como-funciona">Entenda em 1 minuto <span>→</span></Link>
             </div>
+            <div className="starting-price"><span>✳</span> LIGAÇÕES A PARTIR DE <strong>R$ 19,90</strong></div>
             <div className="hero-proof"><div className="proof-avatars"><span>J</span><span>M</span><span>L</span></div><span>Personagens interpretados por<br /><strong>pessoas de verdade.</strong></span></div>
           </div>
           <div className="hero-art" aria-label="Ilustração de uma ligação de personagem">
