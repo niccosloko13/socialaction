@@ -1,0 +1,12 @@
+import Link from "next/link";
+
+export default function HowItWorksPage() {
+  return (
+    <div className="page-shell">
+      <section className="page-hero how-hero"><div className="eyebrow">BOM SABER ANTES DE ENTRAR EM CENA</div><h1>Você escolhe.<br /><em>A gente produz.</em></h1><p>Uma experiência Social Acting é uma encenação de entretenimento feita por atores reais, com roteiro, horário combinado e espaço para você participar.</p></section>
+      <section className="section how-detail-grid"><div className="how-detail-card coral-panel"><span>01 / ESCOLHA</span><b>Encontre a história</b><p>Veja a duração, os canais usados, o que está incluído e o preço antes de contratar.</p></div><div className="how-detail-card yellow-panel"><span>02 / PERSONALIZE</span><b>Dê seu toque</b><p>Conte o contexto necessário, escolha preferências e informe os limites da experiência.</p></div><div className="how-detail-card violet-panel"><span>03 / AGENDE</span><b>Combine o momento</b><p>A equipe confirma o horário e o profissional responsável. Não fazemos chamadas inesperadas sem aceite.</p></div><div className="how-detail-card ink-panel"><span>04 / PARTICIPE</span><b>A cena é sua</b><p>Receba a ligação ou as mensagens no canal combinado. Você pode pausar ou encerrar quando quiser.</p></div></section>
+      <section className="section gift-explainer" id="presentes"><div className="gift-explainer-art">✳<span>PARA<br />PRESENTEAR</span></div><div><div className="eyebrow">PRESENTEAR ALGUÉM</div><h2>Surpresa no<br /><em>conteúdo. Não no consentimento.</em></h2><p>Você compra a experiência e envia um convite. A pessoa presenteada escolhe se quer participar e informa quando pode receber a ligação. O enredo continua sendo surpresa até o momento combinado.</p><Link className="button button-dark" href="/experiencias/presente-em-cena">Conhecer Presente em Cena <span>↗</span></Link></div></section>
+      <section className="section safety-section" id="seguranca"><div className="eyebrow">NOSSO COMBINADO</div><h2>Diversão boa é<br /><em>diversão com respeito.</em></h2><div className="safety-grid"><div><b>Elenco identificado</b><p>Os profissionais fazem parte do elenco Social Acting. Não criamos identidades para se passar por pessoas reais.</p></div><div><b>Participação consentida</b><p>Ligações são agendadas. Presentes dependem do aceite do destinatário antes de qualquer chamada.</p></div><div><b>Você está no controle</b><p>O participante pode interromper a experiência a qualquer momento, sem precisar justificar.</p></div></div></section>
+    </div>
+  );
+}
