@@ -49,6 +49,7 @@ export default function HomePage() {
           <div><div className="eyebrow">ESCOLHA SEU PRÓXIMO CAPÍTULO</div><h2>O que você<br /><em>quer viver?</em></h2></div>
           <p>Não precisa inventar tudo do zero. Escolha uma experiência pronta, personalize os detalhes e deixe o resto com a gente.</p>
         </div>
+        <div className="price-note"><span>✳</span> Catálogo demonstrativo · preços de referência · vendas ainda não abertas</div>
         <div className="experience-grid">
           {experiences.map((experience) => (
             <Link href={"/experiencias/" + experience.slug} className={"experience-card card-" + experience.color} key={experience.slug}>
